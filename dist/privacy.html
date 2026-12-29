@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 &amp; 이용약관 — PRISM ARCADE</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --surface: rgba(18, 24, 40, 0.86);
+      --border: rgba(203, 220, 255, 0.12);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #56e8ff;
+      --warm: #fde047;
+      --danger: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #15213a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 60px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(86, 232, 255, 0.4);
+      background: rgba(86, 232, 255, 0.12);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    h1 { margin: 0; font-size: 22px; color: #fff; }
+    h2 { margin: 24px 0 8px; font-size: 16px; color: var(--accent); }
+    p, li { color: var(--text); font-size: 14px; }
+    ul { padding-left: 20px; }
+    .meta { font-size: 12px; color: var(--muted); }
+    a { color: var(--accent); }
+    .lang-sep {
+      margin: 34px 0 22px;
+      border: 0;
+      border-top: 1px dashed var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.14);
+      color: var(--warm);
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .data-control-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .danger-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 113, 133, 0.6);
+      background: rgba(251, 113, 133, 0.18);
+      color: #fecdd3;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .status-note {
+      font-size: 12px;
+      color: #86efac;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <div>
+        <span class="pill">PRISM ARCADE · LEGAL &amp; PRIVACY</span>
+        <h1>개인정보처리방침 및 이용약관</h1>
+        <div class="meta">최종 업데이트: 2026-12-25 · 적용 대상: PRISM ARCADE (웹/PWA, Android, iOS)</div>
+      </div>
+      <a class="back-btn" href="./index.html">← 게임으로 돌아가기</a>
+    </div>
+
+    <h2>1. 수집하는 개인정보 항목 및 보유·파기 (개인정보보호법 제30조)</h2>
+    <p>
+      <strong>PRISM ARCADE</strong>(이하 "서비스")는 회원가입이나 로그인을 요구하지 않으며,
+      이름·이메일·전화번호·위치정보 등 개인을 직접 식별할 수 있는 정보를 자체 서버에 수집·저장·판매하지 않습니다.
+    </p>
+    <ul>
+      <li><strong>로컬 저장 항목</strong>: 게임 점수, 난이도/변형자 설정, 코인, 도감, 트로피, 마스터리 크라운, 사운드 설정은 오직 사용자의 기기 내부 저장소(<code>localStorage</code>)에만 저장됩니다.</li>
+      <li><strong>보유 기간 및 파기</strong>: 사용자가 브라우저 데이터를 삭제하거나 앱을 제거하거나 아래 '로컬 데이터 즉시 삭제' 버튼을 누르는 즉시 지체 없이 파기됩니다.</li>
+    </ul>
+    <div class="data-control-box">
+      <div>
+        <strong style="color:#fff;font-size:13.5px;">기기 내 저장 데이터 직접 삭제</strong>
+        <div class="meta">이 기기에 저장된 모든 PRISM ARCADE 기록·설정을 즉시 삭제합니다.</div>
+        <div class="status-note" id="eraseStatus"></div>
+      </div>
+      <button type="button" class="danger-btn" id="btnEraseLocalData">로컬 데이터 즉시 삭제</button>
+    </div>
+
+    <h2>2. 제3자 광고 서비스 (Google AdMob / Google AdSense) 및 맞춤형 광고 거부</h2>
+    <p>
+      본 서비스는 무료 게임 운영을 위해 모바일 앱 환경에서는 <strong>Google AdMob</strong>, 웹 환경에서는 <strong>Google AdSense</strong>를 통해 전체이용가(G등급) 필터링이 적용된 광고를 게재할 수 있습니다.
+    </p>
+    <ul>
+      <li>Google 및 광고 파트너는 광고 제공·빈도 제한·부정 클릭 방지를 위해 쿠키 또는 모바일 광고 식별자(Android AAID / iOS IDFA) 및 비식별 기기 정보를 처리할 수 있습니다.</li>
+      <li><strong>유럽(EEA/UK) 이용자(GDPR)</strong>: 앱 최초 실행 시 Google 공식 UMP(User Messaging Platform) 동의 화면을 통해 맞춤형/비맞춤형 광고 선택 및 동의 철회가 가능합니다.</li>
+      <li><strong>미국 캘리포니아 이용자(CCPA/CPRA)</strong>: 본 서비스는 개인정보를 금전적으로 판매하지 않으며, 앱 로비 하단의 <em>[광고·개인정보 설정]</em> 또는 기기 설정에서 언제든 맞춤형 광고를 거부(Opt-out)할 수 있습니다.</li>
+      <li>외부 설정: <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> · <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google 광고 및 개인정보처리방침</a></li>
+    </ul>
+
+    <h2>3. 공유 링크·포스터 이미지 및 세이브 백업 코드</h2>
+    <p>
+      9:16 기록 포스터(PNG), 구출 도전장 URL, 세이브 백업 코드(<code>PA7:</code>) 생성은 전적으로 사용자 기기 내부에서만 연산되며 외부 서버로 자동 전송되지 않습니다.
+    </p>
+
+    <h2>4. 아동 개인정보 보호 (COPPA 및 만 14세 미만 아동)</h2>
+    <p>
+      본 서비스는 만 13세(대한민국의 경우 만 14세) 미만 아동으로부터 고의로 개인정보를 수집하지 않으며, 전체이용가 수준의 일반 대상(G-rated) 광고 정책을 적용합니다.
+    </p>
+
+    <h2>5. 이용약관 및 면책</h2>
+    <p>
+      본 서비스는 무료 엔터테인먼트 목적으로 "있는 그대로(AS-IS)" 제공됩니다. 유료 확률형 아이템이나 사행성 요소를 포함하지 않으며, 기기 분실·초기화로 인한 로컬 기록 소실에 대해서는 복구를 보장하지 않습니다.
+    </p>
+
+    <h2>6. 개인정보보호책임자 및 문의처</h2>
+    <p>
+      개인정보 열람·삭제·동의 철회 및 서비스 관련 문의는 운영자 이메일(<code id="legalEmailKo">jasdfkl7@gmail.com</code>)로 연락해 주세요.
+    </p>
+
+    <hr class="lang-sep" />
+
+    <span class="pill">ENGLISH PRIVACY POLICY (APP STORE / GOOGLE PLAY / GDPR / CCPA)</span>
+    <h2>Privacy Policy — PRISM ARCADE</h2>
+    <p>
+      <strong>PRISM ARCADE</strong> does not require account registration and does not collect, sell, or transmit personally identifiable information (PII) to any developer-owned server.
+      All gameplay progress, high scores, difficulty preferences, codex entries, trophies, and audio settings are stored strictly locally on your device via <code>localStorage</code> and can be erased at any time using the button above or by uninstalling the app.
+    </p>
+    <p>
+      To support free gameplay, PRISM ARCADE displays general-audience (G-rated) advertisements via <strong>Google AdMob</strong> (Android/iOS native apps) or <strong>Google AdSense</strong> (Web/PWA).
+      Google and its partners may process advertising identifiers (AAID/IDFA), cookies, and diagnostic signals in accordance with <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google's Privacy &amp; Terms</a>.
+    </p>
+    <ul>
+      <li><strong>EEA / UK (GDPR):</strong> Consent is requested via Google's User Messaging Platform (UMP) before ad requests, and you may review or withdraw consent anytime via the in-app <em>Ad &amp; Privacy Options</em> control.</li>
+      <li><strong>iOS App Tracking Transparency (ATT):</strong> On iOS, tracking authorization is requested transparently via Apple's ATT prompt before personalized ad identifiers are accessed.</li>
+      <li><strong>California (CCPA/CPRA):</strong> We do not sell personal information. You may opt out of personalized ads via the in-app privacy option, <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or your device settings.</li>
+      <li><strong>Children's Privacy (COPPA):</strong> We do not knowingly collect personal information from children under 13 (or 14 in South Korea).</li>
+      <li><strong>Contact:</strong> <code id="legalEmailEn">jasdfkl7@gmail.com</code></li>
+    </ul>
+  </main>
+
+  <script type="module">
+    import { RELEASE_CONFIG } from './src/meta/releaseConfig.js';
+    const email = RELEASE_CONFIG.contactEmail;
+    const ko = document.getElementById('legalEmailKo');
+    const en = document.getElementById('legalEmailEn');
+    if (ko) ko.textContent = email;
+    if (en) en.textContent = email;
+
+    document.getElementById('btnEraseLocalData')?.addEventListener('click', () => {
+      if (!window.confirm('이 기기에 저장된 모든 PRISM ARCADE 기록과 설정을 삭제할까요?')) return;
+      try {
+        localStorage.clear();
+        const st = document.getElementById('eraseStatus');
+        if (st) st.textContent = '삭제 완료: 모든 로컬 게임 데이터가 초기화되었습니다.';
+      } catch {
+        // ignore
+      }
+    });
+  </script>
+</body>
+</html>

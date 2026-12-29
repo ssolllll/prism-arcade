@@ -1,0 +1,28 @@
+{
+  "appId": "com.jasdfkl7.prismarcade",
+  "appName": "PRISM ARCADE",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#07090f",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#07090f",
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#07090f"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#07090f",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PRISM ARCADE — 7종 통합 무료 아케이드 (멜론 드롭 · 고양이 머지 · 프리즘 블라스트)</title>
+  <meta name="description" content="멜론 드롭 과일 머지(5모드), 고양이 머지(5모드), 프리즘 블라스트, 플로우 팩토리, 노바 서바이버, 오브 머지, 프리즘 포지를 무료로 즐기는 7종 통합 웹·모바일 아케이드." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PRISM ARCADE — 7종 통합 무료 게임 허브" />
+  <meta property="og:description" content="11단계 과일 머지(5모드) · 고양이 머지(5모드) · 유물 로그라이크 블록 퍼즐 · 구출 도전장까지 한 번에!" />
+  <meta property="og:image" content="./assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PRISM ARCADE — 7종 통합 무료 게임 허브" />
+  <meta name="twitter:description" content="과일 머지(5모드) · 고양이 머지(5모드) · 7종 아케이드 통합 랭크 &amp; 18종 트로피" />
+  <meta name="twitter:image" content="./assets/og-cover.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="icon" href="./assets/icon-192.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Unified Precision SVG Sprite Library (1.65px optical stroke + subtle duotone fill) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+    <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+    </symbol>
+    <symbol id="ic-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="12 2 20 7 20 17 12 22 4 17 4 7" fill="currentColor" fill-opacity="0.12"/>
+      <polygon points="12 7 16 12 12 17 8 12" fill="currentColor" fill-opacity="0.22"/>
+    </symbol>
+    <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 4h10v6a5 5 0 0 1-10 0V4z" fill="currentColor" fill-opacity="0.14"/>
+      <path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/>
+      <line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="20" x2="16" y2="20"/>
+    </symbol>
+    <symbol id="ic-hammer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4l6 6-3 3-6-6 3-3z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M11 7L4 14l3 3 7-7"/><line x1="3" y1="21" x2="9" y2="15"/>
+    </symbol>
+    <symbol id="ic-reroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><polyline points="4 4 4 8 8 8"/>
+      <path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><polyline points="20 20 20 16 16 16"/>
+    </symbol>
+    <symbol id="ic-bomb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 7 17 10.5 17 17.5 11 21 5 17.5 5 10.5" fill="currentColor" fill-opacity="0.14"/>
+      <path d="M15.5 8.5l2.5-2.5"/><path d="M18.5 4l2-1"/><circle cx="11" cy="14" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-vault" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="12 3 21 8 21 16 12 21 3 16 3 8" fill="currentColor" fill-opacity="0.12"/>
+      <polyline points="3 8 12 13 21 8"/><line x1="12" y1="13" x2="12" y2="21"/>
+    </symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2c2.5 3.5 6 6.2 6 11a6 6 0 1 1-12 0c0-2.5 1.2-4.6 2.5-6.2 0 1.8 1 2.7 1.8 2.7C10.5 7 11 4.5 12 2z" fill="currentColor" fill-opacity="0.16"/>
+    </symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" fill="currentColor" fill-opacity="0.16"/>
+    </symbol>
+    <symbol id="ic-burst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="12 2 14.8 8.5 22 9.2 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.2 9.2 8.5" fill="currentColor" fill-opacity="0.15"/>
+    </symbol>
+    <symbol id="ic-prism" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="11 3 19 19 3 19" fill="currentColor" fill-opacity="0.14"/>
+      <line x1="11" y1="3" x2="11" y2="19"/>
+      <line x1="15.5" y1="12" x2="21.5" y2="9.5"/>
+      <line x1="16.5" y1="14" x2="22" y2="14.5"/>
+    </symbol>
+    <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" fill="currentColor" fill-opacity="0.16"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="12 3 15 9 21 10 16.5 14.5 17.5 21 12 18 6.5 21 7.5 14.5 3 10 9 9" fill="currentColor" fill-opacity="0.15"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z" fill="currentColor" fill-opacity="0.14"/>
+    </symbol>
+    <symbol id="ic-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="12 2 21 12 12 22 3 12" fill="currentColor" fill-opacity="0.16"/>
+    </symbol>
+    <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+      <rect x="4" y="4" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.14"/>
+      <rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/>
+      <rect x="14" y="14" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.14"/>
+    </symbol>
+    <symbol id="ic-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <path d="M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8l-2 10z" fill="currentColor" fill-opacity="0.16"/>
+    </symbol>
+    <symbol id="ic-sword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 4.5L20 4l-.5 5.5-8.5 8.5-5-5 8.5-8.5z" fill="currentColor" fill-opacity="0.14"/>
+      <line x1="6" y1="13" x2="11" y2="18"/><line x1="4" y1="20" x2="8.5" y2="15.5"/>
+    </symbol>
+    <symbol id="ic-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <path d="M18 8c2.2 0 4 1.8 4 4s-1.8 4-4 4c-3 0-5-8-8-8-2.2 0-4 1.8-4 4s1.8 4 4 4c3 0 5-8 8-8z"/>
+    </symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <rect x="3" y="5" width="18" height="16" rx="2" fill="currentColor" fill-opacity="0.1"/>
+      <line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/>
+    </symbol>
+    <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+      <line x1="8.2" y1="10.8" x2="15.8" y2="6.2"/><line x1="8.2" y1="13.2" x2="15.8" y2="17.8"/>
+    </symbol>
+    <symbol id="ic-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity="0.1"/>
+      <circle cx="9.5" cy="9" r="1.5"/><path d="M4 16l4.5-4.5L13 16l3-3 4 4"/>
+    </symbol>
+    <symbol id="ic-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.14"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>
+    </symbol>
+    <symbol id="ic-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+    </symbol>
+    <symbol id="ic-frost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <line x1="12" y1="3" x2="12" y2="21"/><line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/><line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>
+    </symbol>
+    <symbol id="ic-stone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <polygon points="7 3 17 3 21 10 17 21 7 21 3 10" fill="currentColor" fill-opacity="0.16"/>
+    </symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" fill="currentColor" fill-opacity="0.14"/>
+    </symbol>
+    <symbol id="ic-suika" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="13" r="8" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M9 6.5c1-2 2.5-3 3.5-3.5M12 5c2.2-.2 3.6.7 4.2 1.8"/>
+      <path d="M8.5 7.5c.8 3.5.8 7.5 0 11M15.5 7.5c-.8 3.5-.8 7.5 0 11"/>
+    </symbol>
+    <symbol id="ic-neko" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 11V5.5l4.2 3a8 8 0 0 1 5.6 0l4.2-3V11a7.5 7.5 0 1 1-14 0z" fill="currentColor" fill-opacity="0.18"/>
+      <circle cx="9.5" cy="13" r="1" fill="currentColor"/><circle cx="14.5" cy="13" r="1" fill="currentColor"/>
+      <path d="M10.5 16c.8.6 1.5.2 1.5-.3 0 .5.7.9 1.5.3"/>
+    </symbol>
+  </svg>
+
+  <div class="darkroom-grain" aria-hidden="true"></div>
+
+  <!-- Symmetric Gallery Stage: [Left Spacer] [Centered Game App] [Always-On Google Ad Side Rail] -->
+  <div class="viewport-stage">
+    <div class="app-shell" id="appShell">
+      <!-- Mobile-Only Policy-Safe Top Google Ad Bar (140px+ isolated from bottom drag tray!) -->
+      <aside class="ad-mobile-bar" aria-label="Advertisement">
+        <span class="ad-micro-tag">AD</span>
+        <div class="ad-mobile-slot" id="adSlotMobile">
+          <div class="ad-preview-inline">
+            <span class="ad-brand">PRISM ARCADE</span>
+            <span class="ad-spec">7-in-1 Free Arcade</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Compact Top Header -->
+      <header class="top-bar">
+        <button class="icon-btn" id="btnHome" title="모드 선택 및 로비 (Esc)" aria-label="로비">
+          <svg class="ic"><use href="#ic-menu"/></svg>
+        </button>
+
+        <div class="score-cluster">
+          <div class="score-meta-line">
+            <span class="score-label" id="modeTitle">STAGE 1</span>
+            <span class="boss-tag hidden" id="bossTag">BOSS</span>
+            <span class="pact-tag hidden" id="pactTag">PACT</span>
+          </div>
+          <div class="score-value num" id="scoreValue">0</div>
+        </div>
+
+        <div class="top-right">
+          <button class="icon-btn" id="btnQuickMute" title="사운드 켜기/끄기 (M)" aria-label="사운드 토글">
+            <svg class="ic ic-sm" id="quickMuteSvg"><use href="#ic-sound-on"/></svg>
+          </button>
+          <button class="coin-pill" id="btnOpenShop" title="프리즘 공방 & 테마">
+            <svg class="ic ic-sm"><use href="#ic-coin"/></svg>
+            <span class="num" id="coinValue">60</span>
+          </button>
+          <button class="icon-btn badge-host" id="btnOpenMissions" title="바운티 · 트로피 · 도감" aria-label="바운티 및 도감">
+            <svg class="ic"><use href="#ic-trophy"/></svg>
+            <span class="notif-dot hidden" id="missionBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Compact Cross-Game ARCADE RANK Strip -->
+      <div class="rank-strip" id="rankStrip" title="7개 게임 통합 아케이드 랭크 · 영구 점수/코인 보너스">
+        <span class="rank-badge num" id="rankBadge">RANK LV.1</span>
+        <div class="rank-track"><div class="rank-fill" id="rankFill" style="width: 0%"></div></div>
+        <span class="rank-bonus num" id="rankBonus">+0%</span>
+      </div>
+
+      <!-- 4-Tier Global Difficulty & Mutator Bar -->
+      <div class="diff-bar" id="diffBar" aria-label="난이도 및 변형자 선택">
+        <div class="diff-pills">
+          <button class="diff-pill" data-diff="casual" style="--dc:#34d399">이지</button>
+          <button class="diff-pill active" data-diff="standard" style="--dc:#56e8ff">노말</button>
+          <button class="diff-pill" data-diff="hardcore" style="--dc:#f5b818">하드</button>
+          <button class="diff-pill" data-diff="eclipse" style="--dc:#ff48b0">극한</button>
+        </div>
+        <button class="diff-detail-btn num" id="btnOpenDifficulty" title="난이도 규칙 · 커스텀 변형자(HEAT) · 마스터리 크라운">
+          <svg class="ic ic-xs"><use href="#ic-crown"/></svg>
+          <span id="diffHeatLabel">변형자 · ×1.0</span>
+        </button>
+      </div>
+
+      <!-- Iconic Horizontal Pill Dock (HOME + 7 Games) -->
+      <nav class="arcade-switcher" id="arcadeSwitcher" aria-label="게임 선택">
+        <button class="arc-tab" data-game-id="home" style="--tab-accent:#56e8ff"><svg class="ic ic-tab"><use href="#ic-home"/></svg><span>홈</span></button>
+        <button class="arc-tab" data-game-id="suika" style="--tab-accent:#80ed99"><svg class="ic ic-tab"><use href="#ic-suika"/></svg><span>멜론</span><i class="bounty-dot hidden"></i></button>
+        <button class="arc-tab" data-game-id="neko" style="--tab-accent:#ff9bc4"><svg class="ic ic-tab"><use href="#ic-neko"/></svg><span>고양이</span><i class="bounty-dot hidden"></i></button>
+        <button class="arc-tab" data-game-id="blast" style="--tab-accent:#56e8ff"><svg class="ic ic-tab"><use href="#ic-prism"/></svg><span>블라스트</span><i class="bounty-dot hidden"></i></button>
+        <button class="arc-tab" data-game-id="flow" style="--tab-accent:#fbbf24"><svg class="ic ic-tab"><use href="#ic-grid"/></svg><span>플로우</span><i class="bounty-dot hidden"></i></button>
+        <button class="arc-tab" data-game-id="survivor" style="--tab-accent:#f43f5e"><svg class="ic ic-tab"><use href="#ic-burst"/></svg><span>서바이버</span><i class="bounty-dot hidden"></i></button>
+        <button class="arc-tab" data-game-id="merge" style="--tab-accent:#a78bfa"><svg class="ic ic-tab"><use href="#ic-diamond"/></svg><span>머지</span><i class="bounty-dot hidden"></i></button>
+        <button class="arc-tab" data-game-id="forge" style="--tab-accent:#34d399"><svg class="ic ic-tab"><use href="#ic-sword"/></svg><span>포지</span><i class="bounty-dot hidden"></i></button>
+      </nav>
+
+      <!-- GAME #1 VIEW: PRISM BLAST -->
+      <div class="game-view" id="prismBlastView">
+      <!-- Rival Challenge Ghost Bar -->
+      <div class="rival-bar hidden" id="rivalBar">
+        <span class="rival-label">RIVAL PACE</span>
+        <span class="rival-diff num" id="rivalDiff">목표 0점</span>
+      </div>
+
+      <!-- Hairline Optical HUD Panel -->
+      <section class="hud-panel">
+        <div class="stage-row" id="stageRow">
+          <div class="stage-target">
+            <span class="muted">목표</span>
+            <strong class="num" id="stageProgressText">0 / 340</strong>
+          </div>
+          <div class="run-gold-mini num" id="runGoldMini" title="현재 런에서 상점/리롤에 사용할 골드">
+            <svg class="ic ic-xs"><use href="#ic-coin"/></svg>
+            <span id="runGoldValue">20</span>G
+          </div>
+          <div class="turns-pill num" id="turnsPill">
+            <span id="turnsValue">20</span>턴
+          </div>
+        </div>
+        <div class="progress-track" id="stageProgressTrack">
+          <div class="progress-fill" id="stageProgressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="sub-hud-row">
+          <div class="fever-box" id="feverBox">
+            <svg class="ic ic-xs fever-ic"><use href="#ic-bolt"/></svg>
+            <span class="fever-label" id="feverLabel">FEVER</span>
+            <div class="fever-track">
+              <div class="fever-fill" id="feverFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="best-mini">BEST <span class="num" id="bestValue">0</span></div>
+
+          <div class="combo-pill" id="comboPill" title="탭하여 실시간 배수 상세 분석 보기">
+            <svg class="ic ic-xs"><use href="#ic-flame"/></svg>
+            <span class="num" id="comboText">x1</span>
+            <span class="grace-pips" id="gracePips" title="콤보 유지 남은 턴">
+              <i class="pip"></i><i class="pip"></i><i class="pip"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="relics-strip" id="relicsStrip" aria-label="보유 유물 및 시너지"></div>
+      </section>
+
+      <!-- Main 8x8 Optical Canvas Stage (With ZERO-SHIFT Floating Overlays!) -->
+      <main class="board-stage">
+        <div class="cascade-ribbon hidden" id="cascadeRibbon"></div>
+        <div class="mult-inspector hidden" id="multiplierInspector" role="dialog" aria-label="실시간 배수 상세 분석"></div>
+
+        <div class="tool-banner hidden" id="toolBanner">
+          <span id="toolBannerText">파괴할 블록을 탭하세요</span>
+          <button class="mini-btn" id="btnCancelTool">취소</button>
+        </div>
+
+        <div class="opening-hint hidden" id="openingHint">
+          하단 블록을 빈 2칸에 놓아 첫 프리즘을 분쇄하세요
+        </div>
+
+        <div class="board-frame" id="boardFrame">
+          <canvas id="boardCanvas" width="360" height="360"></canvas>
+        </div>
+      </main>
+
+      <!-- Tactical Power-Up Bar (Direct-Drag Vault + Hammer + Reroll + Bomb) -->
+      <section class="tools-bar">
+        <button class="tool-btn vault-btn" id="vaultSlot" title="조각 보관함 (드래그 보관/직접 배치 · 단축키 V)">
+          <canvas id="vaultCanvas" class="vault-canvas"></canvas>
+          <div class="vault-meta">
+            <span class="vault-label">VAULT</span>
+            <span class="vault-sub" id="vaultSub">보관</span>
+          </div>
+        </button>
+
+        <button class="tool-btn" id="btnToolHammer" title="해머 (단축키 H)">
+          <svg class="ic ic-sm"><use href="#ic-hammer"/></svg>
+          <span class="tool-name">해머</span>
+          <span class="tool-count num" id="countHammer">1</span>
+        </button>
+        <button class="tool-btn" id="btnToolReroll" title="리롤 (단축키 R)">
+          <svg class="ic ic-sm"><use href="#ic-reroll"/></svg>
+          <span class="tool-name">리롤</span>
+          <span class="tool-count num" id="countReroll">1</span>
+        </button>
+        <button class="tool-btn" id="btnToolBomb" title="폭탄 (단축키 B)">
+          <svg class="ic ic-sm"><use href="#ic-bomb"/></svg>
+          <span class="tool-name">폭탄</span>
+          <span class="tool-count num" id="countBomb">0</span>
+        </button>
+      </section>
+
+      <!-- 3-Piece Polyomino Tray -->
+      <section class="tray-bar" id="trayBar">
+        <div class="tray-slot" data-slot="0" title="슬롯 1 (단축키 1)"><canvas class="tray-canvas"></canvas></div>
+        <div class="tray-slot" data-slot="1" title="슬롯 2 (단축키 2)"><canvas class="tray-canvas"></canvas></div>
+        <div class="tray-slot" data-slot="2" title="슬롯 3 (단축키 3)"><canvas class="tray-canvas"></canvas></div>
+      </section>
+      </div>
+
+      <!-- GAMES #2~#5 HOST VIEW -->
+      <div class="game-view hidden" id="arcadeGameHost"></div>
+    </div>
+
+    <!-- Always-On Desktop Google Ad Side Rail (Commercial Spotlight + AdSense Ready) -->
+    <aside class="ad-rail" aria-label="Google Advertisement">
+      <div class="ad-rail-head">
+        <span class="ad-rail-label">SPONSORED</span>
+        <span class="ad-rail-dot"></span>
+      </div>
+      <div class="ad-rail-slot" id="adSlotDesktop">
+        <div class="ad-preview-card">
+          <svg class="ic ad-preview-ic"><use href="#ic-prism"/></svg>
+          <div class="ad-preview-title">PRISM ARCADE</div>
+          <div class="ad-preview-size num">7 GAMES · AD READY</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fullscreen Overlay Canvas for Spring Drag & Edge Aura -->
+  <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
+
+  <!-- Toast Notification & Console-Style Trophy Unlock Toast -->
+  <div class="toast hidden" id="toast"></div>
+  <div class="trophy-toast hidden" id="trophyToast"></div>
+
+  <!-- MODAL: Mode Switcher / Lobby -->
+  <div class="modal-backdrop hidden" id="modalHome">
+    <div class="modal-card lobby-card">
+      <div class="modal-header">
+        <div class="brand-inline">
+          <svg class="ic brand-ic"><use href="#ic-prism"/></svg>
+          <div>
+            <h1 class="brand-title">PRISM BLAST</h1>
+            <p class="brand-sub">한 수에 배수가 폭주하는 광학 로그라이크 퍼즐</p>
+          </div>
+        </div>
+        <button class="close-btn" data-close="modalHome" aria-label="닫기">
+          <svg class="ic ic-sm"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <button class="primary-btn resume-btn hidden" id="btnResumeRun">
+        진행 중인 게임 계속하기
+      </button>
+
+      <div class="mode-grid">
+        <div class="section-head"><span>PRISM ARCADE · 7대 인기 게임</span></div>
+        <div class="hub-games-grid" id="hubGamesGrid"></div>
+
+        <div class="section-head" style="margin-top:4px;"><span>PRISM BLAST 모드 선택</span></div>
+        <button class="mode-card featured" data-mode="adventure">
+          <div class="mode-head">
+            <span class="mode-icon-wrap"><svg class="ic"><use href="#ic-sword"/></svg></span>
+            <span class="mode-tag">MAIN</span>
+          </div>
+          <div class="mode-name">어드벤처 로그라이크</div>
+          <div class="mode-desc">능동 보스 4종 · 프리즘 상점 & 서약 · 16종 유물 & 6대 시너지</div>
+          <div class="mode-best num">최고 기록 <span id="homeBestAdventure">0</span></div>
+        </button>
+
+        <button class="mode-card" data-mode="classic">
+          <div class="mode-head">
+            <span class="mode-icon-wrap"><svg class="ic"><use href="#ic-infinity"/></svg></span>
+            <span class="mode-tag">ENDLESS</span>
+          </div>
+          <div class="mode-name">무한 클래식</div>
+          <div class="mode-desc">턴 제한 없이 몰입하는 끝없는 프리즘 블라스트</div>
+          <div class="mode-best num">최고 기록 <span id="homeBestClassic">0</span></div>
+        </button>
+
+        <button class="mode-card" data-mode="daily">
+          <div class="mode-head">
+            <span class="mode-icon-wrap"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+            <span class="mode-tag num" id="dailyDateTag">DAILY</span>
+          </div>
+          <div class="mode-name">데일리 챌린지</div>
+          <div class="mode-desc">오늘의 고정 시드 36턴 스프린트 · 스타터 유물 지급</div>
+          <div class="mode-best num">오늘 최고 <span id="homeBestDaily">0</span></div>
+        </button>
+      </div>
+
+      <div class="lobby-footer">
+        <button class="secondary-btn" id="btnLobbyShop">
+          <svg class="ic ic-sm"><use href="#ic-coin"/></svg> 공방·테마
+        </button>
+        <button class="secondary-btn" id="btnLobbyMissions">
+          <svg class="ic ic-sm"><use href="#ic-trophy"/></svg> 미션·도감
+        </button>
+        <button class="secondary-btn" id="btnToggleSound">
+          <svg class="ic ic-sm" id="soundIconSvg"><use href="#ic-sound-on"/></svg>
+          <span id="soundLabelText">사운드</span>
+        </button>
+      </div>
+      <div class="save-transfer-row">
+        <button class="mini-transfer-btn" id="btnExportSave">세이브 코드 백업</button>
+        <button class="mini-transfer-btn" id="btnImportSave">다른 기기 복원</button>
+      </div>
+      <div class="legal-footer">
+        <a href="./privacy.html" class="legal-footer-link">개인정보처리방침 · 이용약관</a>
+        <span style="opacity:0.4;margin:0 6px;">|</span>
+        <button type="button" class="legal-footer-btn" id="btnPrivacyOptions">광고·개인정보 설정</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Between-Stage Prism Bazaar (Relic Draft + Supplies + High-Risk Pacts) -->
+  <div class="modal-backdrop hidden" id="modalDraft">
+    <div class="modal-card draft-card">
+      <div class="draft-header">
+        <div class="stage-clear-pill" id="draftClearLabel">STAGE 1 CLEAR</div>
+        <h2>프리즘 바자 & 유물 드래프트</h2>
+        <p id="draftSubText">유물 1개를 선택하면 다음 스테이지로 출발합니다</p>
+        <div class="bazaar-gold-bar num">
+          <span>보유 런 골드 <strong id="bazaarGoldValue">20</strong>G</span>
+          <span class="interest-tag" id="bazaarInterestText">이자 +0G</span>
+        </div>
+      </div>
+
+      <!-- Relic 3-Choice + Reroll -->
+      <div class="section-head">
+        <span>유물 선택 (무료 1택)</span>
+        <button class="mini-action-btn num" id="btnRerollDraft">리롤 15G</button>
+      </div>
+      <div class="relic-choices" id="relicChoices"></div>
+
+      <!-- Mid-Run Supply Shelf -->
+      <div class="section-head">
+        <span>전술 보급품 (런 골드 사용)</span>
+      </div>
+      <div class="bazaar-grid" id="bazaarGrid"></div>
+
+      <!-- Optional High-Risk Prism Pacts -->
+      <div class="section-head">
+        <span>선택 사항 · 고위험 프리즘 서약 (클릭해 활성화)</span>
+      </div>
+      <div class="pact-grid" id="pactGrid"></div>
+
+      <button class="ghost-btn" id="btnSkipDraft">유물 건너뛰고 +20G 받고 다음 스테이지</button>
+    </div>
+  </div>
+
+  <!-- MODAL: 1-Per-Run Second-Chance Revive -->
+  <div class="modal-backdrop hidden" id="modalRevive">
+    <div class="modal-card summary-card">
+      <div class="summary-badge">SECOND CHANCE</div>
+      <h2>긴급 오버클럭 부활</h2>
+      <p class="summary-reason" id="reviveDesc">1런 1회 한정! 지금 복구하고 기록을 이어갈까요?</p>
+      <div class="summary-actions" style="grid-template-columns: 1fr;">
+        <button class="primary-btn num" id="btnAcceptRevive">45 코인으로 긴급 복구</button>
+        <button class="secondary-btn" id="btnDeclineRevive">종료하고 결과 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Shop & Themes -->
+  <div class="modal-backdrop hidden" id="modalShop">
+    <div class="modal-card shop-card">
+      <div class="modal-header">
+        <h2>프리즘 공방</h2>
+        <div class="shop-coins num">
+          <svg class="ic ic-xs"><use href="#ic-coin"/></svg>
+          <span id="shopCoinValue">0</span>
+        </div>
+        <button class="close-btn" data-close="modalShop" aria-label="닫기">
+          <svg class="ic ic-sm"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-shop-tab="upgrades">영구 업그레이드</button>
+        <button class="tab-btn" data-shop-tab="themes">광학 테마</button>
+      </div>
+
+      <div class="shop-list" id="shopUpgradesList"></div>
+      <div class="shop-list hidden" id="shopThemesList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Missions + 7-Day Streak + Relic/Synergy Codex -->
+  <div class="modal-backdrop hidden" id="modalMissions">
+    <div class="modal-card shop-card">
+      <div class="modal-header">
+        <h2>바운티 · 트로피 · 도감</h2>
+        <button class="close-btn" data-close="modalMissions" aria-label="닫기">
+          <svg class="ic ic-sm"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <div class="tab-bar tab-bar-4">
+        <button class="tab-btn active" data-mission-tab="bounties">7종 바운티</button>
+        <button class="tab-btn" data-mission-tab="trophies">트로피 (<span class="num" id="trophiesCountTab">0</span>)</button>
+        <button class="tab-btn" data-mission-tab="missions">미션·출석</button>
+        <button class="tab-btn" data-mission-tab="codex">도감 (<span class="num" id="codexPctTab">0%</span>)</button>
+      </div>
+
+      <div id="bountiesTabPane">
+        <div class="streak-banner">
+          <span>7종 바운티 올클리어 잭팟</span>
+          <button class="buy-btn num" id="btnClaimJackpot" disabled>+200 코인</button>
+        </div>
+        <div class="shop-list" id="bountiesList" style="margin-top: 8px;"></div>
+      </div>
+
+      <div id="trophiesTabPane" class="hidden">
+        <div class="streak-banner">
+          <span>크로스-아케이드 트로피 룸</span>
+          <strong class="num" id="trophiesSummaryText">0 / 18</strong>
+        </div>
+        <div class="codex-grid" id="trophiesGrid"></div>
+      </div>
+
+      <div id="missionsTabPane" class="hidden">
+        <div class="streak-banner">
+          <div>
+            <div>연속 출석 <strong class="num" id="streakDays">1</strong>일 · 누적 <strong class="num" id="statTotalLines">0</strong>줄</div>
+          </div>
+          <button class="buy-btn num" id="btnClaimStreak">+25 코인</button>
+        </div>
+        <div class="shop-list" id="missionsList" style="margin-top: 8px;"></div>
+      </div>
+
+      <div id="codexTabPane" class="hidden">
+        <div class="streak-banner">
+          <span>과일·고양이·유물 전체 발견율</span>
+          <strong class="num" id="codexSummaryText">0 / 44 (0%)</strong>
+        </div>
+        <div class="codex-grid" id="codexGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Game Over / Viral Share Summary -->
+  <div class="modal-backdrop hidden" id="modalGameOver">
+    <div class="modal-card summary-card">
+      <div class="summary-badge hidden" id="newBestBadge">NEW HIGH SCORE</div>
+      <h2 id="gameOverTitle">RUN COMPLETE</h2>
+      <p class="summary-reason" id="gameOverReason">더 이상 배치할 공간이 없습니다</p>
+
+      <div class="summary-score-box">
+        <div class="summary-score-label">FINAL SCORE</div>
+        <div class="summary-score-val num" id="summaryScore">0</div>
+        <div class="summary-build-line" id="summaryBuildLine"></div>
+      </div>
+
+      <div class="summary-stats-grid">
+        <div class="stat-tile">
+          <span class="stat-k">도달 스테이지</span>
+          <span class="stat-v num" id="summaryStage">1</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-k">최고 한방</span>
+          <span class="stat-v num" id="summaryBestBlast">+0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-k">최대 콤보</span>
+          <span class="stat-v num" id="summaryCombo">x0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-k">획득 코인</span>
+          <span class="stat-v num" id="summaryCoins">+0</span>
+        </div>
+      </div>
+
+      <div class="share-row">
+        <button class="share-btn" id="btnShareText">
+          <svg class="ic ic-xs"><use href="#ic-share"/></svg> 결과 복사
+        </button>
+        <button class="share-btn accent" id="btnChallengeLink">
+          <svg class="ic ic-xs"><use href="#ic-sword"/></svg> <span id="challengeBtnLabel">같은 판 도전장</span>
+        </button>
+        <button class="share-btn" id="btnExportPoster">
+          <svg class="ic ic-xs"><use href="#ic-poster"/></svg> 포스터 저장
+        </button>
+      </div>
+
+      <div class="summary-actions">
+        <button class="primary-btn" id="btnPlayAgain">다시 도전</button>
+        <button class="secondary-btn" id="btnBackToLobby">모드 변경</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 4-Tier Difficulty, Custom Mutators (HEAT) & Mastery Crowns -->
+  <div class="modal-backdrop hidden" id="modalDifficulty">
+    <div class="modal-card shop-card diff-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>난이도 · 커스텀 변형자</h2>
+          <p class="diff-modal-sub">단순 체력 증가가 아닌 전술 규칙 변경 · 고위험 고보상</p>
+        </div>
+        <button class="close-btn" data-close="modalDifficulty" aria-label="닫기">
+          <svg class="ic ic-sm"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <div class="diff-summary-banner">
+        <div>
+          <div class="diff-sum-kicker">ACTIVE RUN MULTIPLIER</div>
+          <div class="diff-sum-val num" id="diffSummaryMult">×1.00 SCORE · ×1.00 COIN</div>
+        </div>
+        <button class="buy-btn" id="btnApplyDifficultyRun">이 설정으로 새 런</button>
+      </div>
+
+      <div class="section-head"><span>4단계 글로벌 난이도 (5종 아케이드 규칙 적용)</span></div>
+      <div class="diff-preset-grid" id="diffPresetList"></div>
+
+      <div class="section-head" style="margin-top:6px;">
+        <span>PRISM BLAST 커스텀 변형자 (HEAT 0~4 · 4개 올스택 시 +25% 보너스)</span>
+      </div>
+      <div class="mutator-list" id="mutatorList"></div>
+      <div class="diff-daily-note">※ 데일리 챌린지는 전 세계 동일 시드 공정성을 위해 항상 STANDARD · HEAT 0으로 고정됩니다.</div>
+
+      <div class="section-head" style="margin-top:8px;">
+        <span>마스터리 크라운 현황</span>
+        <span class="num" id="masteryMaxHeat" style="color:var(--accent-warm)">MAX HEAT 0</span>
+      </div>
+      <div class="crown-grid" id="masteryCrownsGrid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

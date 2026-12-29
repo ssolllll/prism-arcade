@@ -1,0 +1,103 @@
+{
+  "id": "./index.html",
+  "lang": "ko",
+  "dir": "ltr",
+  "name": "PRISM ARCADE — 7종 통합 무료 아케이드",
+  "short_name": "PRISM ARCADE",
+  "description": "멜론 드롭 과일 머지(5모드) · 고양이 머지(5모드) · 프리즘 블라스트 · 플로우 팩토리 · 노바 서바이버 · 오브 머지 · 프리즘 포지를 무료로 즐기는 7종 통합 아케이드.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/screenshots/mobile-1-home.png",
+      "sizes": "500x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "PRISM ARCADE 7종 통합 홈 로비"
+    },
+    {
+      "src": "./assets/screenshots/mobile-2-melon.png",
+      "sizes": "500x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "멜론 드롭 11단계 과일 머지"
+    },
+    {
+      "src": "./assets/screenshots/mobile-3-neko.png",
+      "sizes": "500x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "고양이 머지 5모드"
+    },
+    {
+      "src": "./assets/screenshots/mobile-4-blast.png",
+      "sizes": "500x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "프리즘 블라스트 로그라이크 블록 퍼즐"
+    },
+    {
+      "src": "./assets/screenshots/desktop-1-home.png",
+      "sizes": "1280x840",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "PRISM ARCADE 데스크톱 와이드 화면"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "멜론 드롭 · 과일 머지 (5모드)",
+      "short_name": "멜론 드롭",
+      "url": "./index.html?game=suika",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "고양이 머지 (5모드)",
+      "short_name": "고양이 머지",
+      "url": "./index.html?game=neko",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "PRISM BLAST",
+      "short_name": "블라스트",
+      "url": "./index.html?game=blast",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "prism-arcade",
+  "version": "8.3.0",
+  "description": "PRISM ARCADE — 7-in-1 Web/PWA & Mobile Arcade (Melon Drop, Neko Merge, Prism Blast, Flow Factory, Nova Survivor, Orb Merge, Prism Forge)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "build:melon": "node scripts/build-dist.mjs --standalone=melon",
+    "build:neko": "node scripts/build-dist.mjs --standalone=neko",
+    "build:blast": "node scripts/build-dist.mjs --standalone=blast",
+    "test": "node --test tests/engine.test.mjs tests/arcade.test.mjs",
+    "qa": "node scripts/qa-suite.mjs",
+    "qa:watch": "node scripts/qa-suite.mjs --watch",
+    "configure": "node scripts/configure-release.mjs",
+    "preflight": "node scripts/legal-preflight.mjs",
+    "sim": "node scripts/balance-sim.mjs",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:android": "npm run build && npx cap sync android && npx cap open android",
+    "cap:ios": "npm run build && npx cap sync ios && npx cap open ios"
+  }
+}
