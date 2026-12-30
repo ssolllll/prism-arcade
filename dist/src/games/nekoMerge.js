@@ -4,6 +4,85 @@
  */
 
 import { PhysicsMergeGameBase } from './suikaEngine.js';
+import { FRUIT_TIERS, drawFruit, drawOrchardBackdrop, drawOrchardForeground } from './suikaGame.js';
+
+export const CRYSTAL_TIERS = [
+  { name: '시안 코어',     r: 13, color: '#56e8ff', hi: '#d4fdff', dark: '#005d94', pts: 10 },
+  { name: '에메랄드 젬',   r: 17, color: '#38e298', hi: '#c2ffe3', dark: '#056e40', pts: 24 },
+  { name: '바이올렛 오브', r: 22, color: '#a77dff', hi: '#eadcff', dark: '#461ba6', pts: 48 },
+  { name: '로즈 쿼츠',     r: 26, color: '#ff5eb5', hi: '#ffc9e8', dark: '#8f0d56', pts: 90 },
+  { name: '선버스트 코어', r: 31, color: '#ff785a', hi: '#ffd0c4', dark: '#9e1f14', pts: 160 },
+  { name: '솔라 프리즘',   r: 36, color: '#f5b818', hi: '#fff6c2', dark: '#8f5800', pts: 280 },
+  { name: '아줄 스톤',     r: 41, color: '#38bdf8', hi: '#daf4ff', dark: '#064e75', pts: 470 },
+  { name: '아스트랄 젬',   r: 46, color: '#e879f9', hi: '#fce8ff', dark: '#75157d', pts: 780 },
+  { name: '크림슨 노바',   r: 52, color: '#f43f5e', hi: '#ffe4e8', dark: '#7a0f2e', pts: 1300 },
+  { name: '이클립스 링',   r: 58, color: '#c084fc', hi: '#f5d0fe', dark: '#4c1d95', pts: 2200 },
+  { name: '슈퍼노바',      r: 65, color: '#fde047', hi: '#ffffff', dark: '#965a05', pts: 4500 },
+];
+
+function drawCrystalBackdrop(ctx, m, mode, time, feverOn) {
+  const bg = ctx.createLinearGradient(0, 0, 0, m.h);
+  bg.addColorStop(0, feverOn ? '#1e1038' : '#110d24');
+  bg.addColorStop(0.6, '#0c1226');
+  bg.addColorStop(1, '#070a14');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, m.w, m.h);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(167, 139, 250, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc((m.wallL + m.wallR) * 0.5, (m.dangerY + m.floorY) * 0.5, 92 + Math.sin(time) * 4, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawCrystalForeground(ctx, m, mode, time, feverOn) {
+  ctx.save();
+  ctx.strokeStyle = feverOn ? '#fde047' : 'rgba(167, 139, 250, 0.65)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(m.wallL - 2, m.dangerY, m.wallR - m.wallL + 4, m.floorY - m.dangerY + 2);
+  ctx.restore();
+}
+
+function drawCrystal(ctx, x, y, r, tier, opts = {}) {
+  const spec = CRYSTAL_TIERS[tier] || CRYSTAL_TIERS[0];
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(opts.rot || 0);
+  ctx.scale(opts.sx || 1, opts.sy || 1);
+
+  const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+  grad.addColorStop(0, spec.hi);
+  grad.addColorStop(0.55, spec.color);
+  grad.addColorStop(1, spec.dark);
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sacred geometry facet polygon inside crystal
+  const sides = Math.min(8, 3 + (tier % 6));
+  const innerR = r * 0.54;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+  ctx.lineWidth = Math.max(1.2, r * 0.05);
+  ctx.beginPath();
+  for (let i = 0; i < sides; i++) {
+    const a = (i * Math.PI * 2) / sides - Math.PI * 0.5;
+    const px = Math.cos(a) * innerR;
+    const py = Math.sin(a) * innerR;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
 
 export const CAT_TIERS = [
   { name: '아기치즈',   r: 13, color: '#f9b872', hi: '#ffe5c4', dark: '#b86f28', earIn: '#ff9ebb', pts: 10 },
@@ -20,11 +99,11 @@ export const CAT_TIERS = [
 ];
 
 export const NEKO_MODES = [
-  { id: 'classic', label: '클래식 냥이', tagline: '11단계 고양이 진화 · 최종 우주대왕냥 알현',    gravityScale: 1.0,  restitution: 0.24, maxDropTier: 4 },
-  { id: 'catnip',  label: '캣닢 피버',   tagline: '피버 게이지 고속 충전 · 발동 시 점수 ×2.5 폭발', gravityScale: 1.0,  restitution: 0.28, feverMode: true, maxDropTier: 4 },
-  { id: 'zerog',   label: '우주 둥둥냥', tagline: '0.30G 라벤더 우주 · 둥실둥실 고탄성 머지',      gravityScale: 0.30, restitution: 0.60, maxDropTier: 4 },
-  { id: 'rush90',  label: '90초 냥러시', tagline: '제한 90초 · 연쇄 합성 시 보너스 시간 추가',     gravityScale: 1.15, restitution: 0.22, timeLimit: 90, dropCooldown: 0.16, maxDropTier: 4 },
-  { id: 'daily',   label: '오늘의 시드', tagline: '전 세계 동일 냥이 순서 · 오늘의 공식 챌린지',   gravityScale: 1.0,  restitution: 0.24, maxDropTier: 4, isDaily: true },
+  { id: 'classic', label: '클래식',     tagline: '11단계 물리 합성 · 3가지 테마 스킨 실시간 전환',  gravityScale: 1.0,  restitution: 0.24, maxDropTier: 4 },
+  { id: 'catnip',  label: '피버 러시',  tagline: '피버 게이지 고속 충전 · 발동 시 점수 ×2.5 폭발',   gravityScale: 1.0,  restitution: 0.28, feverMode: true, maxDropTier: 4 },
+  { id: 'bomb',    label: '폭탄 러시',  tagline: '7드롭마다 폭탄 투하 · 주변 작은 오브 폭발 정리',   gravityScale: 1.05, restitution: 0.25, minDropTier: 1, maxDropTier: 5, bombEvery: 7 },
+  { id: 'zerog',   label: '저중력 우주', tagline: '0.32G 우주 공간 · 둥실둥실 고탄성 물리 곡예',     gravityScale: 0.32, restitution: 0.58, maxDropTier: 4 },
+  { id: 'daily',   label: '오늘의 시드', tagline: '전 세계 동일 드롭 순서 · 오늘의 공식 챌린지',     gravityScale: 1.0,  restitution: 0.24, maxDropTier: 4, isDaily: true },
 ];
 
 function drawCatCafeBackdrop(ctx, m, mode, time, feverOn) {
@@ -321,6 +400,45 @@ function drawCat(ctx, x, y, r, tier, opts) {
   ctx.restore();
 }
 
+export const MERGE_SKINS = [
+  {
+    id: 'cat',
+    label: '고양이 카페',
+    tiers: CAT_TIERS,
+    drawItem: drawCat,
+    drawBackdrop: drawCatCafeBackdrop,
+    drawForeground: drawCatCafeForeground,
+    bgTop: '#22162b',
+    bgBottom: '#0f0a16',
+    wallColor: 'rgba(255, 179, 214, 0.5)',
+    accentColor: '#ff9bc4',
+  },
+  {
+    id: 'fruit',
+    label: '과일 과수원',
+    tiers: FRUIT_TIERS,
+    drawItem: drawFruit,
+    drawBackdrop: drawOrchardBackdrop,
+    drawForeground: drawOrchardForeground,
+    bgTop: '#241911',
+    bgBottom: '#100a07',
+    wallColor: 'rgba(245, 198, 130, 0.5)',
+    accentColor: '#80ed99',
+  },
+  {
+    id: 'crystal',
+    label: '크리스탈 성소',
+    tiers: CRYSTAL_TIERS,
+    drawItem: drawCrystal,
+    drawBackdrop: drawCrystalBackdrop,
+    drawForeground: drawCrystalForeground,
+    bgTop: '#110d24',
+    bgBottom: '#070a14',
+    wallColor: 'rgba(167, 139, 250, 0.58)',
+    accentColor: '#a78bfa',
+  },
+];
+
 export class NekoMergeGame extends PhysicsMergeGameBase {
   constructor(deps) {
     super(
@@ -328,6 +446,7 @@ export class NekoMergeGame extends PhysicsMergeGameBase {
         gameId: 'neko',
         title: 'NEKO MERGE',
         modes: NEKO_MODES,
+        skins: MERGE_SKINS,
         tiers: CAT_TIERS,
         drawItem: drawCat,
         drawBackdrop: drawCatCafeBackdrop,

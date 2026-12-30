@@ -5,21 +5,17 @@
 
 import { FlowFactoryGame } from '../games/flowFactory.js';
 import { NovaSurvivorGame } from '../games/novaSurvivor.js';
-import { OrbMergeGame } from '../games/orbMerge.js';
 import { PrismForgeGame } from '../games/prismForge.js';
-import { SuikaGame } from '../games/suikaGame.js';
 import { NekoMergeGame } from '../games/nekoMerge.js';
 import { HomeLobbyView } from './homeLobby.js';
 
 export const ARCADE_GAMES = [
-  { id: 'home',     short: '홈',       name: 'PRISM ARCADE',  genre: '7종 통합 웹 아케이드',         icon: 'home',    accent: '#56e8ff' },
-  { id: 'suika',    short: '멜론',     name: 'MELON DROP',    genre: '11단계 과일 머지 · 5모드',     icon: 'suika',   accent: '#80ed99' },
-  { id: 'neko',     short: '고양이',   name: 'NEKO MERGE',    genre: '11단계 고양이 머지 · 5모드',   icon: 'neko',    accent: '#ff9bc4' },
-  { id: 'blast',    short: '블라스트', name: 'PRISM BLAST',   genre: '블록 퍼즐 × 로그라이크',       icon: 'prism',   accent: '#56e8ff' },
-  { id: 'flow',     short: '플로우',   name: 'FLOW FACTORY',  genre: '컨베이어 컬러 퍼즐',           icon: 'grid',    accent: '#fbbf24' },
-  { id: 'survivor', short: '서바이버', name: 'NOVA SURVIVOR', genre: '원핑거 탄막 서바이버',         icon: 'burst',   accent: '#f43f5e' },
-  { id: 'merge',    short: '머지',     name: 'ORB MERGE',     genre: '2D 물리 크리스털 합성',        icon: 'diamond', accent: '#a78bfa' },
-  { id: 'forge',    short: '포지',     name: 'PRISM FORGE',   genre: '방치형 미니 RPG · 타이쿤',     icon: 'sword',   accent: '#34d399' },
+  { id: 'home',     short: '홈',       name: 'PRISM ARCADE',  genre: '5종 독자 장르 통합 아케이드',     icon: 'home',    accent: '#56e8ff' },
+  { id: 'neko',     short: '머지',     name: 'NEKO MERGE',    genre: '11단계 물리 머지 · 3스킨 · 5모드', icon: 'neko',    accent: '#ff9bc4' },
+  { id: 'blast',    short: '블라스트', name: 'PRISM BLAST',   genre: '블록 퍼즐 × 로그라이크',           icon: 'prism',   accent: '#56e8ff' },
+  { id: 'flow',     short: '플로우',   name: 'FLOW FACTORY',  genre: '컨베이어 컬러 퍼즐',               icon: 'grid',    accent: '#fbbf24' },
+  { id: 'survivor', short: '서바이버', name: 'NOVA SURVIVOR', genre: '원핑거 탄막 서바이버',             icon: 'burst',   accent: '#f43f5e' },
+  { id: 'forge',    short: '포지',     name: 'PRISM FORGE',   genre: '방치형 미니 RPG · 타이쿤',         icon: 'sword',   accent: '#34d399' },
 ];
 
 export class ArcadeHub {
@@ -117,11 +113,9 @@ export class ArcadeHub {
       onShowToast: this.onShowToast,
       onGoHome: () => this.switchTo('home'),
     };
-    if (gameId === 'suika') this.instances[gameId] = new SuikaGame(deps);
-    else if (gameId === 'neko') this.instances[gameId] = new NekoMergeGame(deps);
+    if (gameId === 'neko') this.instances[gameId] = new NekoMergeGame(deps);
     else if (gameId === 'flow') this.instances[gameId] = new FlowFactoryGame(deps);
     else if (gameId === 'survivor') this.instances[gameId] = new NovaSurvivorGame(deps);
-    else if (gameId === 'merge') this.instances[gameId] = new OrbMergeGame(deps);
     else if (gameId === 'forge') this.instances[gameId] = new PrismForgeGame(deps);
     return this.instances[gameId];
   }
@@ -139,10 +133,18 @@ export class ArcadeHub {
   }
 
   switchTo(gameId, options = {}) {
+    // Redirect legacy duplicate drop-merge aliases cleanly into unified NEKO MERGE with matching skin
+    if (gameId === 'suika' || gameId === 'melon') {
+      gameId = 'neko';
+      options = { skinId: 'fruit', ...options };
+    } else if (gameId === 'merge') {
+      gameId = 'neko';
+      options = { skinId: 'crystal', ...options };
+    }
     if (!ARCADE_GAMES.some((g) => g.id === gameId)) return;
 
     const alreadyActive = this.activeId === gameId;
-    if (alreadyActive && !options.modeId && !options.rescue && !options.seed) {
+    if (alreadyActive && !options.modeId && !options.skinId && !options.rescue && !options.seed) {
       if (gameId === 'home') this.homeView.render();
       return;
     }

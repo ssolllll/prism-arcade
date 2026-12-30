@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers 정적 자산 배포 설정 (모아로그 hslab.ai.kr과 동일한 Cloudflare 계정·도메인 체계)
+  // Cloudflare 대시보드에서 GitHub 저장소 `ssolllll/prism-arcade`를 연결하고
+  // Build: `npm run build` / Deploy: `npx wrangler deploy`로 설정하면
+  // DNS 레코드와 HTTPS 인증서가 자동으로 생성되어 https://arcade.hslab.ai.kr 에 배포됩니다.
+  "name": "prism-arcade",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "arcade.hslab.ai.kr", "custom_domain": true }],
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none"
+  }
+}

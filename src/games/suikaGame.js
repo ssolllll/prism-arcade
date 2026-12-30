@@ -27,7 +27,7 @@ export const SUIKA_MODES = [
   { id: 'daily',   label: '오늘의 시드', tagline: '전 세계 동일 과일 순서 · 하루 1회 공식 시드',    gravityScale: 1.0,  restitution: 0.22, maxDropTier: 4, isDaily: true },
 ];
 
-function drawOrchardBackdrop(ctx, m, mode, time, feverOn) {
+export function drawOrchardBackdrop(ctx, m, mode, time, feverOn) {
   const isSpace = mode.id === 'lowg';
   const bg = ctx.createLinearGradient(0, 0, 0, m.h);
   if (isSpace) {
@@ -100,7 +100,7 @@ function drawOrchardBackdrop(ctx, m, mode, time, feverOn) {
   ctx.fillRect(m.wallL, m.dangerY, m.wallR - m.wallL, m.floorY - m.dangerY);
 }
 
-function drawOrchardForeground(ctx, m, mode, time, feverOn) {
+export function drawOrchardForeground(ctx, m, mode, time, feverOn) {
   const isSpace = mode.id === 'lowg';
   const railW = 5;
   ctx.save();
@@ -195,7 +195,7 @@ function drawCuteFace(ctx, r, mood, blink) {
   }
 }
 
-function drawFruit(ctx, x, y, r, tier, opts) {
+export function drawFruit(ctx, x, y, r, tier, opts) {
   const spec = FRUIT_TIERS[tier];
   ctx.save();
   ctx.translate(x, y);

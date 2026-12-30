@@ -32,12 +32,16 @@ let consentState = {
 };
 
 function isWebAdSenseConfigured() {
+  const slots = AD_CONFIG.slots || {};
+  const validDesktop = Boolean(slots.desktopRail) && slots.desktopRail !== '1111111111';
+  const validMobile = Boolean(slots.mobileTop) && slots.mobileTop !== '2222222222';
   return (
     !isNativeApp() &&
     AD_CONFIG.enabled &&
     typeof AD_CONFIG.publisherId === 'string' &&
     AD_CONFIG.publisherId.startsWith('ca-pub-') &&
-    !AD_CONFIG.publisherId.includes('XXXX')
+    !AD_CONFIG.publisherId.includes('XXXX') &&
+    (validDesktop || validMobile)
   );
 }
 

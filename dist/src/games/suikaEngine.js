@@ -53,6 +53,7 @@ export class PhysicsMergeGameBase {
     this.time = 0;
     this.initialized = false;
     this.activeModeId = config.modes[0].id;
+    this.activeSkinId = config.skins ? config.skins[0].id : null;
     this.pendingModeSwitch = null;
     this.pendingModeTimer = 0;
     this.keys = { left: false, right: false, shift: false };
@@ -82,10 +83,37 @@ export class PhysicsMergeGameBase {
     this.resetGame();
   }
 
+  applySkin(skinId) {
+    if (!this.cfg.skins) return;
+    const skin = this.cfg.skins.find((s) => s.id === skinId);
+    if (!skin) return;
+    this.activeSkinId = skin.id;
+    this.cfg.tiers = skin.tiers;
+    this.cfg.drawItem = skin.drawItem;
+    this.cfg.drawBackdrop = skin.drawBackdrop;
+    this.cfg.drawForeground = skin.drawForeground;
+    this.cfg.bgTop = skin.bgTop;
+    this.cfg.bgBottom = skin.bgBottom;
+    this.cfg.wallColor = skin.wallColor;
+    this.cfg.accentColor = skin.accentColor;
+    try { localStorage.setItem('prism_merge_skin_v1', skin.id); } catch {}
+    if (this.root) {
+      this.root.querySelectorAll('[data-skin-id]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.skinId === skin.id);
+      });
+    }
+  }
+
   mount(container, options = {}) {
     this.root = container;
     if (options.modeId && this.cfg.modes.some((m) => m.id === options.modeId)) {
       this.activeModeId = options.modeId;
+    }
+    if (this.cfg.skins) {
+      let savedSkin = null;
+      try { savedSkin = localStorage.getItem('prism_merge_skin_v1'); } catch {}
+      const targetSkin = options.skinId || savedSkin || this.activeSkinId;
+      if (targetSkin) this.applySkin(targetSkin);
     }
 
     const modeButtonsHtml = this.cfg.modes
@@ -95,8 +123,18 @@ export class PhysicsMergeGameBase {
       )
       .join('');
 
+    const skinStripHtml = this.cfg.skins
+      ? `<div class="mg-mode-strip" id="pmSkinStrip" style="grid-template-columns:repeat(${this.cfg.skins.length},minmax(0,1fr));margin-bottom:4px;">${this.cfg.skins
+          .map(
+            (s) =>
+              `<button class="mg-mode-pill ${s.id === this.activeSkinId ? 'active' : ''}" data-skin-id="${s.id}" style="--pill-accent:${s.accentColor}">${s.label}</button>`
+          )
+          .join('')}</div>`
+      : '';
+
     this.root.innerHTML = `
       <div class="mini-game-shell">
+        ${skinStripHtml}
         <div class="mg-mode-strip five-col" id="pmModeStrip">${modeButtonsHtml}</div>
         <div class="mg-mode-meta" id="pmModeMeta">
           <span class="mg-mode-tagline" id="pmModeTagline">-</span>
@@ -157,6 +195,16 @@ export class PhysicsMergeGameBase {
     this.elPauseRule = this.root.querySelector('#pmPauseRule');
     this.elEndOverlay = this.root.querySelector('#pmEndOverlay');
     this.elEndCard = this.root.querySelector('#pmEndCard');
+
+    this.root.querySelectorAll('[data-skin-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetSkin = btn.dataset.skinId;
+        if (targetSkin === this.activeSkinId) return;
+        this.sound.playClick();
+        this.applySkin(targetSkin);
+        this.onShowToast(`테마 스킨 변경: ${btn.textContent}`, 1600);
+      });
+    });
 
     this.root.querySelectorAll('[data-submode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -260,7 +308,14 @@ export class PhysicsMergeGameBase {
     this.start();
   }
 
+  _getEffectiveGameId() {
+    if (this.activeSkinId === 'fruit') return 'suika';
+    if (this.activeSkinId === 'crystal') return 'merge';
+    return this.cfg.gameId;
+  }
+
   applyLaunchOptions(options = {}) {
+    if (options.skinId) this.applySkin(options.skinId);
     if (options.modeId && this.cfg.modes.some((m) => m.id === options.modeId)) {
       this.activeModeId = options.modeId;
       this._syncModePills();
@@ -1092,14 +1147,15 @@ export class PhysicsMergeGameBase {
         o.vy += grav * sdt;
         o.x += o.vx * sdt;
         o.y += o.vy * sdt;
-        // Realistic rolling angular rotation: dTheta = (vx / r) * dt
+        // Realistic rolling angular rotation: dTheta = (vx / r) * dt + dt-normalized damping (60Hz/120Hz parity!)
         o.rot += (o.vx / Math.max(12, o.r)) * sdt;
-        o.vx *= 0.996;
-        o.vy *= 0.999;
+        const dragStep = sdt * 240;
+        o.vx *= Math.pow(0.996, dragStep);
+        o.vy *= Math.pow(0.999, dragStep);
 
         // Resting sleep micro-damping so stacks feel plush & calm
         if (Math.abs(o.vx) < 6 && Math.abs(o.vy) < 8 && o.y + o.r >= floorY - 1.5) {
-          o.vx *= 0.85;
+          o.vx *= Math.pow(0.85, dragStep);
           o.vy = 0;
         }
 
@@ -1274,8 +1330,9 @@ export class PhysicsMergeGameBase {
           this.maxTierReached = m.tier;
         }
 
-        // Permanent 11-tier Species Codex Discovery!
-        const disc = this.onSpeciesDiscovered?.(this.cfg.gameId, m.tier, spec.name);
+        // Permanent 11-tier Species Codex Discovery (skin-aware so Cat/Fruit/Crystal all progress!)
+        const effId = this._getEffectiveGameId();
+        const disc = this.onSpeciesDiscovered?.(effId, m.tier, spec.name);
         if (disc && disc.isNew) {
           const bonus = Math.round(15 * this._getCoinMult());
           this.coinsEarnedRun += bonus;
@@ -1287,8 +1344,8 @@ export class PhysicsMergeGameBase {
           this.hitStop = 0.095;
           this.shake = 18;
           this.sound.playEvolutionFanfare(10);
-          this.onTrophyEvent?.(this.cfg.gameId === 'suika' ? 'suika_king' : 'neko_cosmic');
-          this.onRelayTrigger?.(this.cfg.gameId, `${spec.name} 완성!`);
+          this.onTrophyEvent?.(effId === 'suika' ? 'suika_king' : 'neko_cosmic');
+          this.onRelayTrigger?.(effId, `${spec.name} 완성!`);
           this.cutInBanner = {
             kicker: 'LEGENDARY EVOLUTION!',
             title: `👑 ${spec.name} 탄생!!`,
@@ -1310,14 +1367,14 @@ export class PhysicsMergeGameBase {
           this.hitStop = 0.038;
         }
 
-        if (m.tier === 5) this.onTrophyEvent?.(this.cfg.gameId === 'suika' ? 'suika_apple' : 'neko_tabby');
-        if (m.tier === 9) this.onTrophyEvent?.(this.cfg.gameId === 'suika' ? 'suika_melon' : 'neko_lion');
+        if (m.tier === 5) this.onTrophyEvent?.(effId === 'suika' ? 'suika_apple' : 'neko_tabby');
+        if (m.tier === 9) this.onTrophyEvent?.(effId === 'suika' ? 'suika_melon' : 'neko_lion');
         if (this.chain >= 4) this.onTrophyEvent?.('merge_chain4');
-        if (m.tier >= 7) this.onRelayTrigger?.(this.cfg.gameId, `${spec.name} 진화!`);
+        if (m.tier >= 7) this.onRelayTrigger?.(effId, `${spec.name} 진화!`);
 
-        // Correctly route progress to THIS gameId (fixed Round 5 bug!)
+        // Route progress to active skin's gameId so Cat/Fruit/Crystal bounties are all completable!
         if (m.tier >= 4) {
-          this.onProgress?.(this.cfg.gameId, 'tier5', 1);
+          this.onProgress?.(effId, 'tier5', 1);
           const coinGain = Math.round((m.tier >= 8 ? 14 : m.tier >= 6 ? 7 : 3) * this._getCoinMult());
           this.coinsEarnedRun += coinGain;
           this.onCoinsEarned?.(coinGain, m.tier >= 7 ? `${spec.name} 완성! +${coinGain} 코인` : null);

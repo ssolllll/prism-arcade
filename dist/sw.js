@@ -3,7 +3,7 @@
  * Works cleanly both at root (localhost:4173/) and subpath (/prism-arcade/).
  */
 
-const CACHE_NAME = 'prism-arcade-v8.3-live';
+const CACHE_NAME = 'prism-arcade-v8.3.1-hslab';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

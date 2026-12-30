@@ -13,7 +13,7 @@ export const RELEASE_CONFIG = {
   appName: 'PRISM ARCADE',
   appId: 'com.jasdfkl7.prismarcade',
   contactEmail: 'jasdfkl7@gmail.com',
-  websiteUrl: 'https://ssolllll.github.io/prism-arcade',
+  websiteUrl: 'https://arcade.hslab.ai.kr',
 
   // Content & Privacy Compliance Defaults (Apple ATT / Google UMP / COPPA / Family-Safe Ads)
   privacy: {
@@ -23,10 +23,11 @@ export const RELEASE_CONFIG = {
     maxAdContentRating: 'G', // Strict G-rated general-audience ad filtering
   },
 
-  // 1) Web / PWA — Google AdSense
+  // 1) Web / PWA — Google AdSense (shared with hslab.ai.kr)
+  // Fill real slot IDs from AdSense Console (Display Ads: Desktop Rail + Mobile Top), then set enabled: true
   adSense: {
     enabled: false,
-    publisherId: 'ca-pub-XXXXXXXXXXXXXXXX',
+    publisherId: 'ca-pub-4726499859484542',
     slots: {
       desktopRail: '1111111111',
       mobileTop: '2222222222',
@@ -76,8 +77,16 @@ export function getReleaseReadinessReport(cfg = RELEASE_CONFIG) {
       }
     }
   }
-  if (cfg.adSense?.enabled && (!cfg.adSense.publisherId || cfg.adSense.publisherId.includes('XXXX'))) {
-    pending.push('adSense.publisherId: 실제 ca-pub-... ID 입력 필요');
+  if (cfg.adSense?.enabled) {
+    if (!cfg.adSense.publisherId || cfg.adSense.publisherId.includes('XXXX')) {
+      pending.push('adSense.publisherId: 실제 ca-pub-... ID 입력 필요');
+    }
+    if (!cfg.adSense.slots?.desktopRail || cfg.adSense.slots.desktopRail === '1111111111') {
+      pending.push('adSense.slots.desktopRail: AdSense 데스크톱 레일 슬롯 ID 입력 필요');
+    }
+    if (!cfg.adSense.slots?.mobileTop || cfg.adSense.slots.mobileTop === '2222222222') {
+      pending.push('adSense.slots.mobileTop: AdSense 모바일 상단 배너 슬롯 ID 입력 필요');
+    }
   }
 
   return {

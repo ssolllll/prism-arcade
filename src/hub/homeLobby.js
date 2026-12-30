@@ -16,34 +16,18 @@ import { getTodayDateKey } from '../engine/rng.js';
 
 const LOBBY_CARDS = [
   {
-    id: 'suika',
-    name: 'MELON DROP',
-    ko: '멜론 드롭',
-    badge: 'HOT · 5 MODES',
-    genre: '11단계 과일 물리 합성',
-    accent: '#80ed99',
-    bg: 'linear-gradient(145deg, #251b12 0%, #141c13 100%)',
-    modes: [
-      { id: 'classic', label: '클래식' },
-      { id: 'speed60', label: '60초' },
-      { id: 'lowg', label: '저중력' },
-      { id: 'bomb', label: '폭탄러시' },
-      { id: 'daily', label: '오늘시드' },
-    ],
-  },
-  {
     id: 'neko',
     name: 'NEKO MERGE',
-    ko: '고양이 머지',
-    badge: 'NEW · 5 MODES',
-    genre: '11단계 품종 냥이 물리 합성',
+    ko: '통합 물리 머지 (3스킨)',
+    badge: '3 SKINS · 5 MODES',
+    genre: '고양이·과일·크리스탈 실시간 스킨 전환 11단계 합성',
     accent: '#ff9bc4',
     bg: 'linear-gradient(145deg, #24152c 0%, #141124 100%)',
     modes: [
       { id: 'classic', label: '클래식' },
-      { id: 'catnip', label: '캣닢피버' },
-      { id: 'zerog', label: '우주냥' },
-      { id: 'rush90', label: '90초' },
+      { id: 'catnip', label: '피버러시' },
+      { id: 'bomb', label: '폭탄러시' },
+      { id: 'zerog', label: '저중력' },
       { id: 'daily', label: '오늘시드' },
     ],
   },
@@ -75,16 +59,6 @@ const LOBBY_CARDS = [
     genre: '원핑거 카타나 탄막 서바이버',
     accent: '#f43f5e',
     bg: 'linear-gradient(145deg, #26101c 0%, #120f24 100%)',
-    modes: [],
-  },
-  {
-    id: 'merge',
-    name: 'ORB MERGE',
-    ko: '오브 머지',
-    badge: 'PHYSICS',
-    genre: '10티어 신성기하학 크리스털',
-    accent: '#a78bfa',
-    bg: 'linear-gradient(145deg, #1b1330 0%, #0e1424 100%)',
     modes: [],
   },
   {
@@ -408,23 +382,23 @@ export class HomeLobbyView {
         <section class="lobby-hero">
           <div class="lobby-hero-copy">
             <div class="lobby-hero-top-row">
-              <span class="lobby-kicker">PRISM ARCADE · 7 GAMES</span>
+              <span class="lobby-kicker">PRISM ARCADE · 5 GENRES · 3 MERGE SKINS</span>
               ${this.canInstallPwa() ? '<button class="lobby-install-pill" id="lobbyInstallBtn">⬇ 앱으로 설치</button>' : ''}
             </div>
-            <h2 class="lobby-hero-title">오늘의 추천: 멜론 드롭 &amp; 고양이 머지</h2>
-            <p class="lobby-hero-desc">5가지 전용 모드 · 실제 질량 물리 · 오늘의 시드 챌린지 · 구출 도전장</p>
+            <h2 class="lobby-hero-title">오늘의 추천: 통합 물리 머지 (고양이·과일·크리스탈)</h2>
+            <p class="lobby-hero-desc">5가지 전용 모드 · 실시간 3스킨 전환 · 오늘의 시드 · 구출 도전장</p>
           </div>
           <div class="lobby-hero-actions">
-            <button class="lobby-hero-cta primary" data-launch="suika" data-mode="classic">멜론 드롭 플레이</button>
-            <button class="lobby-hero-cta pink" data-launch="neko" data-mode="catnip">고양이 캣닢 피버</button>
+            <button class="lobby-hero-cta primary" data-launch="neko" data-mode="classic">통합 머지 플레이</button>
+            <button class="lobby-hero-cta pink" data-launch="neko" data-mode="catnip">피버 러시 도전</button>
           </div>
           <div class="lobby-daily-strip">
             <button class="lobby-daily-pill" data-launch="suika" data-mode="daily">
-              <span>📅 ${todayShort} 멜론 시드</span>
+              <span>📅 ${todayShort} 과일 스킨 시드</span>
               <strong class="num">${todayMelon > 0 ? todayMelon.toLocaleString() : '도전!'}</strong>
             </button>
             <button class="lobby-daily-pill" data-launch="neko" data-mode="daily">
-              <span>📅 ${todayShort} 냥이 시드</span>
+              <span>📅 ${todayShort} 고양이 스킨 시드</span>
               <strong class="num">${todayNeko > 0 ? todayNeko.toLocaleString() : '도전!'}</strong>
             </button>
           </div>
@@ -432,7 +406,7 @@ export class HomeLobbyView {
 
         <div class="lobby-summary-strip">
           <button class="lobby-stat-pill" id="lobbyBtnBounties">
-            <span>일일 7종 바운티</span>
+            <span>일일 통합 바운티</span>
             <strong class="num">${bountiesDone} / ${DAILY_BOUNTY_CATALOG.length}</strong>
           </button>
           <button class="lobby-stat-pill" id="lobbyBtnTrophies">
